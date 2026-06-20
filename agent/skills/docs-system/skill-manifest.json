@@ -1,0 +1,5 @@
+{
+  "name": "docs-system",
+  "version": "1.0.0",
+  "description": "Install and maintain a portable documentation system in any repo: taxonomy, category folders, header markers, the PLAN doc type, per-folder README indexes, a central Glossary, and date-ordered MEMORIAL compendiums. Four scripts: bootstrap, migrate, compile, append."
+}

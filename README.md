@@ -19,6 +19,23 @@ for d in documentation features testing reviews changes PLANS; do scripts/docs-c
 
 See **[PLAYBOOK.md](PLAYBOOK.md)** for the full procedure, configuration, verification, and revert.
 
+## Use it as an agent / skill
+
+The capability is also packaged as a **portable agent** (`agent/`) so harnesses can consume it as
+a **skill**, as **commands**, or as raw **scripts** — see **[CONSUMING-AGENTS.md](CONSUMING-AGENTS.md)**.
+
+```bash
+# AgentFactory — import the agent bundle (skill + commands + scripts)
+agentfactory-gen import-agent docs-system --from /path/to/docs-system/agent
+
+# Claude Code — drop in the skill + slash commands
+cp -r agent/skills/docs-system .claude/skills/docs-system
+cp agent/commands/*.md .claude/commands/        # /docs-bootstrap /docs-migrate /docs-compile /docs-append
+```
+
+`agent/` layout: `agent-manifest.json` · `skills/docs-system/SKILL.md` (triggers + workflow) ·
+`commands/docs-*.md` (one per script) · `scripts/docs-*.sh` · `docs/SKILL-DOCS-SYSTEM.md`.
+
 ## What's in here
 
 ```

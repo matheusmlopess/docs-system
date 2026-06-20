@@ -1,0 +1,38 @@
+{
+  "name": "docs-system",
+  "version": "1.0.0",
+  "description": "Portable documentation-system agent: installs and maintains a taxonomy-driven docs layout (category folders, header markers, PLAN doc type, per-folder README indexes, central Glossary, date-ordered MEMORIAL compendiums) via four scripts exposed as commands.",
+  "orchestration_plan": null,
+  "resources": {
+    "skills": [
+      "skills/docs-system/SKILL.md",
+      "skills/docs-system/skill-manifest.json",
+      "skills/docs-system/references/PLAYBOOK.md",
+      "skills/docs-system/references/TAXONOMY-QUICKREF.md"
+    ],
+    "commands": [
+      "commands/docs-bootstrap.md",
+      "commands/docs-migrate.md",
+      "commands/docs-compile.md",
+      "commands/docs-append.md"
+    ],
+    "docs": [
+      "docs/SKILL-DOCS-SYSTEM.md"
+    ],
+    "scripts": [
+      "scripts/docs-bootstrap.sh",
+      "scripts/docs-migrate.sh",
+      "scripts/docs-compile.sh",
+      "scripts/docs-append.sh"
+    ],
+    "orchestration": []
+  },
+  "dependencies": {},
+  "skills_metadata": {
+    "skills/docs-system": {
+      "name": "docs-system",
+      "version": "1.0.0",
+      "description": "Install and maintain a portable documentation system in any repo."
+    }
+  }
+}
