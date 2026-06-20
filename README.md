@@ -21,11 +21,34 @@ See **[PLAYBOOK.md](PLAYBOOK.md)** for the full procedure, configuration, verifi
 
 ## Use it as an agent / skill
 
-The capability is also packaged as a **portable agent** (`agent/`) so harnesses can consume it as
-a **skill**, as **commands**, or as raw **scripts** — see **[CONSUMING-AGENTS.md](CONSUMING-AGENTS.md)**.
+The capability is packaged as a **portable agent** (`agent/`, matching AgentFactory's
+`agent-manifest.json` schema) so each harness consumes it **however it's configured** — as a
+**skill**, as **commands**, or as raw **scripts**. Full guide: **[CONSUMING-AGENTS.md](CONSUMING-AGENTS.md)**.
+
+```
+                          ┌────────────────────────────────────────────┐
+   docs-system repo  ───► │ agent/                                      │
+                          │   skills/docs-system/SKILL.md  (skill)      │
+                          │   commands/docs-*.md           (commands)   │
+                          │   scripts/docs-*.sh            (scripts)    │
+                          │   agent-manifest.json          (agent)      │
+                          └───────────────┬────────────────────────────┘
+        ┌─────────────────────────────────┼─────────────────────────────────┐
+        ▼                                 ▼                                 ▼
+   AgentFactory                      Claude Code                       Generic / any CLI
+```
+
+### Scripts as tools / commands / scripts — depending on the agent
+
+| Harness | Consumes as | How |
+|---|---|---|
+| **AgentFactory** (`agentfactory-gen`) | agent (skill + commands + scripts) | `agentfactory-gen import-agent docs-system --from .../agent` |
+| **Claude Code** | skill + slash commands | copy `agent/skills/…` → `.claude/skills/`, `agent/commands/*.md` → `.claude/commands/` (`/docs-bootstrap` …) |
+| **Cursor / rule-based** | rule + scripts | add `kit/rule-snippet.md` to your rules, expose `scripts/` |
+| **Generic / no agent** | raw scripts | run `scripts/docs-*.sh` |
 
 ```bash
-# AgentFactory — import the agent bundle (skill + commands + scripts)
+# AgentFactory — import the whole agent bundle (skill + commands + scripts)
 agentfactory-gen import-agent docs-system --from /path/to/docs-system/agent
 
 # Claude Code — drop in the skill + slash commands
@@ -33,8 +56,29 @@ cp -r agent/skills/docs-system .claude/skills/docs-system
 cp agent/commands/*.md .claude/commands/        # /docs-bootstrap /docs-migrate /docs-compile /docs-append
 ```
 
-`agent/` layout: `agent-manifest.json` · `skills/docs-system/SKILL.md` (triggers + workflow) ·
-`commands/docs-*.md` (one per script) · `scripts/docs-*.sh` · `docs/SKILL-DOCS-SYSTEM.md`.
+**`agent/` layout**
+
+```
+agent/
+├── agent-manifest.json                 # AgentFactory descriptor (resources.skills/commands/scripts/docs)
+├── skills/docs-system/
+│   ├── SKILL.md                        # frontmatter triggers + workflow + the mandatory compile rule
+│   ├── skill-manifest.json
+│   └── references/ PLAYBOOK.md · TAXONOMY-QUICKREF.md
+├── commands/ docs-{bootstrap,migrate,compile,append}.md   # one per script (dual: AF command + CC slash)
+├── scripts/  docs-{bootstrap,migrate,compile,append}.sh   # the implementation
+└── docs/SKILL-DOCS-SYSTEM.md
+```
+
+### Behavioural contract (what the agent does)
+
+1. **"set up documentation / organize docs / doc system"** → `bootstrap` → `migrate --dry-run`
+   → present the table + get confirmation → `migrate --apply` → `compile` all folders → reseed
+   registry + glossary.
+2. **On any doc create/edit** → run `compile` on that folder and commit the regenerated
+   `MEMORIAL.md` (this rule is also installed into the target repo's agent-rules file).
+3. **Review-gated:** never `--apply` without a `--dry-run` first; unknown-prefix docs are surfaced
+   as **NEEDS-REVIEW** for a human decision.
 
 ## What's in here
 
