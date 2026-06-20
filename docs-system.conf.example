@@ -1,0 +1,27 @@
+# docs-system config — copy to your target repo root as `.docs-system.conf` and edit.
+# Consumed by docs-bootstrap.sh and docs-migrate.sh.
+
+# Human-readable project name (used in generated headings).
+PROJECT_NAME="my-project"
+
+# Root docs directory (relative to the target repo root).
+DOCS_DIR="docs"
+
+# The agent rule/brief file the doc rule gets appended to.
+# Examples: .ai/rules/doc-before-commit.md  |  CLAUDE.md  |  AGENTS.md
+# If it doesn't exist, bootstrap creates AGENTS.md with the rule.
+AGENT_RULES="AGENTS.md"
+
+# Where APPROVED plans live (the dated CLI-approved-plan bucket), enabling the
+# two-bucket PLAN lifecycle. Leave EMPTY to disable that lifecycle (PLAN docs
+# then simply live in $DOCS_DIR/PLANS with no promotion target).
+PLAN_BUCKET="specs/docs/approvedPlans"
+
+# Category folders to scaffold under $DOCS_DIR (space-separated).
+CATEGORY_FOLDERS="documentation features testing reviews changes PLANS"
+
+# Files to KEEP AT THE DOCS ROOT during migration (not moved into a category).
+KEEP_AT_ROOT="README.md WAVE-PLAN.md FUTURE-WORK.md"
+
+# Folders to LEAVE AS-IS during migration (e.g. a numbered multi-file set).
+KEEP_AS_IS="documentation ddd assets"
