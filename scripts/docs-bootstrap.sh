@@ -10,6 +10,17 @@
 set -euo pipefail
 
 KIT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"     # the docs-system repo root
+# Self-contained fallback: if the kit didn't travel with the script (e.g. only the
+# scripts were imported into an agent), fetch it from the remote.
+DOCS_SYSTEM_REPO="${DOCS_SYSTEM_REPO:-https://github.com/matheusmlopess/docs-system}"
+DOCS_SYSTEM_REF="${DOCS_SYSTEM_REF:-}"
+if [ ! -d "$KIT_ROOT/kit/documentation" ]; then
+  echo "  • kit not found next to the script — fetching from $DOCS_SYSTEM_REPO ..."
+  _tmpkit="$(mktemp -d)"
+  if [ -n "$DOCS_SYSTEM_REF" ]; then git clone --depth 1 --branch "$DOCS_SYSTEM_REF" "$DOCS_SYSTEM_REPO" "$_tmpkit" >/dev/null 2>&1
+  else git clone --depth 1 "$DOCS_SYSTEM_REPO" "$_tmpkit" >/dev/null 2>&1; fi || { echo "error: could not fetch kit from $DOCS_SYSTEM_REPO" >&2; exit 1; }
+  KIT_ROOT="$_tmpkit"
+fi
 target="${1:-.}"
 target="$(cd "$target" && pwd)"
 cd "$target"

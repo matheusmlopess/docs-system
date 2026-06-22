@@ -42,14 +42,14 @@ The capability is packaged as a **portable agent** (`agent/`, matching AgentFact
 
 | Harness | Consumes as | How |
 |---|---|---|
-| **AgentFactory** (`agentfactory-gen`) | agent (skill + commands + scripts) | `agentfactory-gen import-agent docs-system --from .../agent` |
+| **AgentFactory** (`agentfactory-gen`) | agent (skill + commands + scripts) | `agentfactory-gen import --from-git https://github.com/matheusmlopess/docs-system` |
 | **Claude Code** | skill + slash commands | copy `agent/skills/…` → `.claude/skills/`, `agent/commands/*.md` → `.claude/commands/` (`/docs-bootstrap` …) |
 | **Cursor / rule-based** | rule + scripts | add `kit/rule-snippet.md` to your rules, expose `scripts/` |
 | **Generic / no agent** | raw scripts | run `scripts/docs-*.sh` |
 
 ```bash
 # AgentFactory — import the whole agent bundle (skill + commands + scripts)
-agentfactory-gen import-agent docs-system --from /path/to/docs-system/agent
+agentfactory-gen import --from-git https://github.com/matheusmlopess/docs-system
 
 # Claude Code — drop in the skill + slash commands
 cp -r agent/skills/docs-system .claude/skills/docs-system

@@ -32,6 +32,8 @@ classify() { # echoes "CLASS<TAB>folder"  (folder empty = keep at root)
     TESTING-*)                                   echo "TESTING	testing";;
     DESIGN-*|ANALYSIS-*|REVIEW-*|INDEX-*|IMPLEMENTATION-*) echo "REVIEW	reviews";;
     GAPS-*|GAP-*)                                echo "GAPS	reviews";;
+    DOCUMENTATION-VERIFICATION*)                 echo "REVIEW	reviews";;
+    DOCUMENTATION-*|GLOSSARY*)                   echo "REVIEW	documentation";;
     CHANGE-*)                                    echo "CHANGE	changes";;
     STUDY-*)                                     echo "STUDY	studies";;
     ARCHITECTURE-*)                              echo "ARCHITECTURE	architecture";;
@@ -70,6 +72,8 @@ while IFS= read -r f; do
   stem="${nb%.md}"
   # ensure a trailing -YYYY-MM-DD (don't double-date)
   if printf '%s' "$stem" | grep -qE '[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then newname="$stem.md"; else newname="$stem-$date.md"; fi
+  # governance docs keep their name (no date suffix) and live in documentation/
+  [ "$folder" = "documentation" ] && newname="$stem.md"
   if [ -n "$folder" ]; then new="$DOCS_DIR/$folder/$newname"; else new="$DOCS_DIR/$newname"; fi
   [ "$f" = "$new" ] && continue
   printf '%s\t%s\t%s\t%s\n' "$f" "$new" "$cls" "$date" >> "$mapfile_tmp"

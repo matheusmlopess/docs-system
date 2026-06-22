@@ -30,9 +30,9 @@ schema with `resources.skills/commands/scripts/docs`).
 
 ```bash
 # import the whole agent (skill + commands + scripts) into your project's .ai/
-agentfactory-gen import-agent docs-system --from /path/to/docs-system/agent
+agentfactory-gen import --from-git https://github.com/matheusmlopess/docs-system
 #   …or just the skill into an existing agent:
-agentfactory-gen import-skill docs-system --in <your-agent> --from /path/to/docs-system/agent/skills/docs-system
+agentfactory-gen import-skill ./agent/skills/docs-system --to <your-agent>
 ```
 
 After import, the skill's `triggers` activate it; the four scripts land as the agent's `scripts`
