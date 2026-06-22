@@ -79,13 +79,28 @@ while IFS= read -r f; do
   printf '%s\t%s\t%s\t%s\n' "$f" "$new" "$cls" "$date" >> "$mapfile_tmp"
 done < <(candidates | sort -u)
 
+# collision guard: if >1 source resolves to the SAME target, don't move them —
+# flag for human review instead of letting the later git mv silently overwrite.
+dups="$(cut -f2 "$mapfile_tmp" | sort | uniq -d)"
+if [ -n "$dups" ]; then
+  kept="$(mktemp)"
+  while IFS=$'\t' read -r o n c d; do
+    if printf '%s\n' "$dups" | grep -qxF "$n"; then
+      printf '%s   [collision -> %s]\n' "$o" "$n" >> "$review_tmp"
+    else
+      printf '%s\t%s\t%s\t%s\n' "$o" "$n" "$c" "$d" >> "$kept"
+    fi
+  done < "$mapfile_tmp"
+  mv "$kept" "$mapfile_tmp"
+fi
+
 echo "▶ docs-migrate ($mode) → $target"
 echo
 printf '%-52s  %-44s  %-10s  %s\n' "FROM" "TO" "CLASS" "DATE"
 printf '%-52s  %-44s  %-10s  %s\n' "----" "--" "-----" "----"
 while IFS=$'\t' read -r o n c d; do printf '%-52s  %-44s  %-10s  %s\n' "$o" "$n" "$c" "$d"; done < "$mapfile_tmp"
 moves=$(wc -l < "$mapfile_tmp" | tr -d ' ')
-if [ -s "$review_tmp" ]; then echo; echo "NEEDS-REVIEW (unknown prefix — not moved):"; sed 's/^/  • /' "$review_tmp"; fi
+if [ -s "$review_tmp" ]; then echo; echo "NEEDS-REVIEW (not moved — unknown prefix or target collision):"; sed 's/^/  • /' "$review_tmp"; fi
 echo; echo "  $moves move(s)."
 
 if [ "$mode" = "dry" ]; then
