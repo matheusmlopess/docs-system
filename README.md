@@ -5,6 +5,10 @@ classification taxonomy, header markers, the **PLAN** doc type, category folders
 `README` indexes, a central `GLOSSARY`, and per-folder `MEMORIAL` compendiums — plus a doc rule
 wired into the project's agent file.
 
+> **Status:** v1.0.2 · 10/10 scenario tests pass · [CHANGELOG](CHANGELOG.md). For AgentFactory,
+> use the full-agent [release bundle](https://github.com/matheusmlopess/docs-system/releases)
+> (`--from-git` imports scripts only — [AgentFactory#179](https://github.com/matheusmlopess/AgentFactory/issues/179)).
+
 ## Quick start
 
 ```bash
@@ -42,14 +46,15 @@ The capability is packaged as a **portable agent** (`agent/`, matching AgentFact
 
 | Harness | Consumes as | How |
 |---|---|---|
-| **AgentFactory** (`agentfactory-gen`) | agent (skill + commands + scripts) | `agentfactory-gen import --from-git https://github.com/matheusmlopess/docs-system` |
+| **AgentFactory** (`agentfactory-gen`) | agent (skill + commands + scripts) | `import docs-system-agent.zip` (full — bundle on each [release](https://github.com/matheusmlopess/docs-system/releases)); `--from-git` = scripts only ([#179](https://github.com/matheusmlopess/AgentFactory/issues/179)) |
 | **Claude Code** | skill + slash commands | copy `agent/skills/…` → `.claude/skills/`, `agent/commands/*.md` → `.claude/commands/` (`/docs-bootstrap` …) |
 | **Cursor / rule-based** | rule + scripts | add `kit/rule-snippet.md` to your rules, expose `scripts/` |
 | **Generic / no agent** | raw scripts | run `scripts/docs-*.sh` |
 
 ```bash
-# AgentFactory — import the whole agent bundle (skill + commands + scripts)
-agentfactory-gen import --from-git https://github.com/matheusmlopess/docs-system
+# AgentFactory — FULL import (skills+commands+docs+scripts) via the release bundle:
+agentfactory-gen import docs-system-agent.zip --allow-scripts
+#   (download docs-system-agent.zip from the latest release; --from-git imports scripts only — #179)
 
 # Claude Code — drop in the skill + slash commands
 cp -r agent/skills/docs-system .claude/skills/docs-system

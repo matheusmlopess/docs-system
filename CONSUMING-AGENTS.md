@@ -1,7 +1,7 @@
 <!-- version: 1.0.0 -->
 <!-- classification: FEATURE -->
 <!-- date: 2026-06-19 -->
-<!-- last-updated: 2026-06-19 -->
+<!-- last-updated: 2026-06-22 -->
 
 # Consuming docs-system from an agent
 
@@ -45,6 +45,9 @@ agentfactory-gen import-skill ./agent/skills/docs-system --to <your-agent>
 > scripts`. `import --from-git <url>` → **scripts only** (auto-retrofit). `--from-git` requires an
 > `https://`/`git@`/`ssh://` URL — a local path is rejected, so for a **local** import use the
 > bundle ZIP. After a full import the skill's `triggers` activate it and `commands/` are invokable.
+> Also verified: `import <bundle.zip>` into a **clean repo with no `.ai/`** auto-creates the harness.
+> The `--from-git` scripts-only behaviour is tracked upstream:
+> [AgentFactory#179](https://github.com/matheusmlopess/AgentFactory/issues/179).
 
 ## Claude Code
 
