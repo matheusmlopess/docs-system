@@ -29,15 +29,22 @@ The `agent/` directory is a ready-to-import agent bundle (matches the `agent-man
 schema with `resources.skills/commands/scripts/docs`).
 
 ```bash
-# import the whole agent (skill + commands + scripts) into your project's .ai/
-agentfactory-gen import --from-git https://github.com/matheusmlopess/docs-system
-#   …or just the skill into an existing agent:
+# ✅ FULL import (skills + commands + docs + scripts) — use a pre-built bundle ZIP:
+agentfactory-gen import dist/docs-system-agent.zip --allow-scripts
+#   build it first if needed:  scripts/make-bundle.sh
+#   (the bundle ZIP is also attached to each GitHub release)
+
+# ⚠️ from-git auto-retrofit imports SCRIPTS ONLY (it regenerates its own manifest):
+agentfactory-gen import --from-git https://github.com/matheusmlopess/docs-system --allow-scripts
+
+# just the skill into an existing agent:
 agentfactory-gen import-skill ./agent/skills/docs-system --to <your-agent>
 ```
 
-After import, the skill's `triggers` activate it; the four scripts land as the agent's `scripts`
-and the `commands/` become invokable commands. (Exact flags follow your `agentfactory-gen`
-version — see `agentfactory-gen import-* --help`.)
+> **Tested (agentfactory-gen 0.3.2):** `import <bundle.zip>` → `4 skills, 4 commands, 1 doc, 4
+> scripts`. `import --from-git <url>` → **scripts only** (auto-retrofit). `--from-git` requires an
+> `https://`/`git@`/`ssh://` URL — a local path is rejected, so for a **local** import use the
+> bundle ZIP. After a full import the skill's `triggers` activate it and `commands/` are invokable.
 
 ## Claude Code
 
