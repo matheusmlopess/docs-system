@@ -1,6 +1,6 @@
 {
   "name": "docs-system",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Portable documentation-system agent: installs and maintains a taxonomy-driven docs layout (category folders, header markers, PLAN doc type, per-folder README indexes, central Glossary, date-ordered MEMORIAL compendiums) via four scripts exposed as commands.",
   "orchestration_plan": null,
   "resources": {

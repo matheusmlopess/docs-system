@@ -3,6 +3,10 @@
 All notable changes to **docs-system**. Versions are git tags + GitHub releases
 (the release asset `docs-system-agent.zip` is the full-fidelity AgentFactory bundle).
 
+## Unreleased
+- **fix(manifest):** `agent/agent-manifest.json` `version` now says 1.0.2, matching the README and the
+  latest release (it still said 1.0.0). The bundled skill keeps its own version.
+
 ## v1.0.2 — 2026-06-22
 - **fix(migrate): collision guard.** If two source docs resolve to the same
   `TYPE-NAME-DATE` target, neither is moved — both are flagged `NEEDS-REVIEW` with a
